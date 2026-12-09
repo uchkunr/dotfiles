@@ -41,6 +41,7 @@ symlink_item() {
 COMMON_TO_LINK=(
     ".config/alacritty"
     ".config/bat"
+    ".config/ccstatusline"
     ".config/fish"
     ".config/nvim"
     ".config/starship.toml"

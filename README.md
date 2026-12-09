@@ -13,6 +13,7 @@ dotfiles/
 ├── .config/                    # Tool configurations
 │   ├── alacritty/
 │   ├── bat/
+│   ├── ccstatusline/           # Claude Code status line (bun)
 │   ├── fish/
 │   ├── nvim/
 │   └── tmux/
@@ -50,6 +51,19 @@ Or clone manually:
 git clone https://github.com/uchkunr/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
+```
+
+## Claude Code status line
+
+`.config/ccstatusline/pretty.js` renders the Claude Code status line (model, context, rate limits, git branch, time, lunch countdown). Requires [Bun](https://bun.sh). Add to `~/.claude/settings.json`:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bun ~/.config/ccstatusline/pretty.js",
+  "padding": 0,
+  "refreshInterval": 10
+}
 ```
 
 ## Contributing
