@@ -1,0 +1,59 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# One prompt for pwsh, bash and zsh: grey, plain text, no icons.
+#
+#   ~/dotfiles git:main !? took 3s
+#   ❯
+
+add_newline = true
+palette = "grey"
+format = """
+$username$hostname$directory$git_branch$git_state$git_status$cmd_duration$jobs
+$character"""
+
+[palettes.grey]
+light = "#c8c8c8"
+muted = "#6e6e6e"
+
+[username]
+format = "[$user]($style)[@](muted)"
+style_user = "light"
+style_root = "light"
+
+[hostname]
+format = "[$hostname]($style)[:](muted)"
+style = "light"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "light"
+read_only = " ro"
+read_only_style = "muted"
+truncation_length = 3
+
+[git_branch]
+format = "[git:](muted)[$branch]($style) "
+style = "light"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "light"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "muted"
+
+[cmd_duration]
+min_time = 2000
+format = "[took](muted) [$duration]($style) "
+style = "light"
+
+[jobs]
+format = "[$symbol$number]($style) "
+symbol = "&"
+style = "muted"
+
+[character]
+success_symbol = "[❯](light)"
+error_symbol = "[✗](light)"
+vimcmd_symbol = "[❮](light)"

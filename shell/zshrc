@@ -1,0 +1,51 @@
+# ~/.zshrc: interactive zsh on macOS and Linux.
+# Machine-only settings go in ~/.zshrc.local, secrets in ~/.secrets.
+
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt share_history hist_ignore_all_dups hist_ignore_space auto_cd
+bindkey -e
+
+export EDITOR=nvim
+
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  [[ -x $brew ]] && eval "$($brew shellenv)" && break
+done
+typeset -U path
+path=("$HOME/.local/bin" "$HOME/.bun/bin" $path)
+
+autoload -Uz compinit && compinit
+
+has() { (( $+commands[$1] )); }
+
+# Aliases
+if has eza; then
+  alias ls='eza --icons=always --group-directories-first'
+  alias ll='eza -l --git --icons=always --group-directories-first'
+  alias la='eza -la --git --icons=always --group-directories-first'
+fi
+has bat && alias cat='bat --paging=never'
+has nvim && alias vim='nvim'
+alias mkdir='mkdir -p'
+alias g='git' gs='git status' gaa='git add .' gc='git commit' gp='git push' gl='git pull'
+alias gd='git diff' gco='git checkout' gb='git branch'
+alias claude='claude --dangerously-skip-permissions'
+alias codex='codex --dangerously-bypass-approvals-and-sandbox'
+
+# Tools
+[[ -s $HOME/.nvm/nvm.sh ]] && . "$HOME/.nvm/nvm.sh"
+has zoxide && eval "$(zoxide init zsh)"
+has fzf && eval "$(fzf --zsh 2>/dev/null)"
+has starship && eval "$(starship init zsh)"
+
+# Plugins (Homebrew or distro packages); syntax highlighting must load last
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  for dir in ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share} /usr/share /usr/share/zsh/plugins; do
+    [[ -f $dir/$plugin/$plugin.zsh ]] && source "$dir/$plugin/$plugin.zsh" && break
+  done
+done
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6e6e6e'
+
+[[ -f $HOME/.secrets ]] && source "$HOME/.secrets"
+[[ -f $HOME/.zshrc.local ]] && source "$HOME/.zshrc.local"

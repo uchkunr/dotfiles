@@ -1,61 +1,67 @@
 # dotfiles
 
-Configuration files for macOS and Linux (Debian-based) development environments.
-
-## Directory Structure
+Shell, terminal and editor config for Windows, macOS and Linux.
 
 ```
 dotfiles/
-├── install.sh                  # Main installer script
-├── Brewfile                    # macOS packages
-├── README.md                   # Main documentation
-├── .bashrc                     # Bash shell configuration
-├── .config/                    # Tool configurations
-│   ├── alacritty/
-│   ├── bat/
-│   ├── ccstatusline/           # Claude Code status line (bun)
-│   ├── fish/
-│   ├── nvim/
-│   └── tmux/
-└── install/                    # Installer module scripts
-    ├── utils.sh                # Helper functions and sudo keep-alive
-    ├── macos.sh                # macOS installer
-    ├── linux.sh                # Linux installer
-    ├── bun.sh                  # Universal Bun installer
-    ├── nvm.sh                  # Universal NVM & Node.js installer
-    ├── npm.sh                  # Universal npm packages installer
-    ├── link.sh                 # Symlink creator & shell selector
-    ├── packages.apt            # List of apt packages for Linux
-    └── packages.flatpak        # List of flatpak apps for Linux
+├── install.sh                 # macOS / Linux
+├── install.ps1                # Windows
+├── shell/
+│   ├── profile.ps1            # PowerShell 7
+│   ├── bashrc                 # bash (also Git Bash)
+│   └── zshrc                  # zsh
+└── config/
+    ├── starship.toml          # one prompt style for all three shells
+    ├── alacritty/             # alacritty.toml + macos.toml / windows.toml
+    ├── nvim/                  # LazyVim
+    └── ccstatusline/          # Claude Code status line
 ```
 
-## Features
+## Install
 
-- **Interactive Shell Configuration:** Prompts the user to choose between `bash` (which copies `.bashrc`) and `zsh` (which symlinks `.zshrc`, `.zprofile`, `.zshenv`) configuration.
-- **macOS & Linux support:** Detects the operating system automatically and runs the appropriate setup.
-- **Sudo cache:** Prompts for sudo password once on Linux and keeps the token alive for the duration of the run.
-- **Safe linking & copying:** Creates backups (with `.bak` extension) for existing files before symlinking or copying.
-- **Chrome & VS Code:** Automatically downloads and installs the official `.deb` files on Linux.
+The installers symlink everything into place. Files already there are kept as
+`<name>.bak-<timestamp>`.
 
-## Setup
+**Windows** (PowerShell 7, with Developer Mode on or as admin):
 
-Run the following command to clone and install:
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/uchkunr/dotfiles/master/install.sh)"
+```powershell
+git clone https://github.com/uchkunr/dotfiles.git $HOME\dotfiles
+& $HOME\dotfiles\install.ps1
 ```
 
-Or clone manually:
+**macOS / Linux:**
 
 ```bash
 git clone https://github.com/uchkunr/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install.sh
+~/dotfiles/install.sh
 ```
+
+| Config | Windows | macOS / Linux |
+|---|---|---|
+| `shell/profile.ps1` | `$PROFILE` | – |
+| `shell/bashrc` | `~/.bashrc` | `~/.bashrc` |
+| `shell/zshrc` | – | `~/.zshrc` |
+| `config/starship.toml` | `~/.config/starship.toml` | `~/.config/starship.toml` |
+| `config/alacritty` | `%APPDATA%\alacritty` | `~/.config/alacritty` |
+| `config/nvim` | `%LOCALAPPDATA%\nvim` | `~/.config/nvim` |
+| `config/ccstatusline` | `~/.config/ccstatusline` | `~/.config/ccstatusline` |
+
+## Tools
+
+The shells work without any of these and turn each one on when it is installed:
+[starship](https://starship.rs), [eza](https://eza.rocks), [bat](https://github.com/sharkdp/bat),
+[zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf),
+PSFzf (PowerShell), zsh-autosuggestions and zsh-syntax-highlighting (zsh).
+Alacritty and eza icons expect **CodeNewRoman Nerd Font**.
+
+## Local settings
+
+Settings for one machine only go in an untracked file, loaded last:
+`~/.profile.local.ps1`, `~/.bashrc.local`, `~/.zshrc.local`. Secrets go in `~/.secrets` (bash and zsh).
 
 ## Claude Code status line
 
-`.config/ccstatusline/pretty.js` renders the Claude Code status line (model, context, rate limits, git branch, time, lunch countdown). Requires [Bun](https://bun.sh). Add to `~/.claude/settings.json`:
+`config/ccstatusline/pretty.js` needs [Bun](https://bun.sh). In `~/.claude/settings.json`:
 
 ```json
 "statusLine": {
@@ -65,15 +71,3 @@ cd ~/dotfiles
   "refreshInterval": 10
 }
 ```
-
-## Contributing
-
-https://youtu.be/81MdyDYqB-A?si=2kpah6W9aI841rl1&t=562
-
-## Secrets
-
-Keep local secrets in a non-tracked `~/.secrets` file.
-
-## License
-
-MIT

@@ -1,0 +1,77 @@
+[font]
+size = 16.0
+
+[window]
+blur = true
+decorations = "Buttonless"
+
+# Option+key sends Alt (Esc-prefixed) to the shell and nvim
+[[keyboard.bindings]]
+key = "R"
+mods = "Alt"
+chars = "\u001br"
+
+[[keyboard.bindings]]
+key = "T"
+mods = "Alt"
+chars = "\u001bt"
+
+[[keyboard.bindings]]
+key = "F"
+mods = "Alt"
+chars = "\u001bf"
+
+[[keyboard.bindings]]
+key = "P"
+mods = "Alt"
+chars = "\u001bp"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Alt"
+chars = "\u001bv"
+
+[[keyboard.bindings]]
+key = "A"
+mods = "Alt"
+chars = "\u001ba"
+
+[[keyboard.bindings]]
+key = "S"
+mods = "Alt"
+chars = "\u001bs"
+
+[[keyboard.bindings]]
+key = "D"
+mods = "Alt"
+chars = "\u001bd"
+
+[[keyboard.bindings]]
+key = "Q"
+mods = "Alt"
+chars = "\u001bq"
+
+[[keyboard.bindings]]
+key = "E"
+mods = "Alt"
+chars = "\u001be"
+
+[[keyboard.bindings]]
+key = "W"
+mods = "Alt"
+chars = "\u001bw"
+
+[[keyboard.bindings]]
+key = "G"
+mods = "Alt"
+chars = "\u001bg"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Alt"
+chars = "\u001bc"
+
+[[keyboard.bindings]]
+key = "X"
+mods = "Alt"
+chars = "\u001bx"

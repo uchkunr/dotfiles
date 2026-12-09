@@ -1,0 +1,44 @@
+# ~/.bashrc: interactive bash on Linux, macOS and Git Bash (Windows).
+# Machine-only settings go in ~/.bashrc.local, secrets in ~/.secrets.
+
+case $- in *i*) ;; *) return ;; esac
+
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend checkwinsize
+
+export EDITOR=nvim
+
+has() { command -v "$1" >/dev/null 2>&1; }
+path_add() { [ -d "$1" ] && case ":$PATH:" in *":$1:"*) ;; *) PATH="$1:$PATH" ;; esac; }
+path_add "$HOME/.local/bin"
+path_add "$HOME/.bun/bin"
+export PATH
+
+# Aliases
+if has eza; then
+  alias ls='eza --icons=always --group-directories-first'
+  alias ll='eza -l --git --icons=always --group-directories-first'
+  alias la='eza -la --git --icons=always --group-directories-first'
+fi
+has bat && alias cat='bat --paging=never'
+has nvim && alias vim='nvim'
+alias mkdir='mkdir -p'
+alias g='git' gs='git status' gaa='git add .' gc='git commit' gp='git push' gl='git pull'
+alias gd='git diff' gco='git checkout' gb='git branch'
+alias claude='claude --dangerously-skip-permissions'
+alias codex='codex --dangerously-bypass-approvals-and-sandbox'
+
+# Tools
+[ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh"
+if has zoxide; then
+  eval "$(zoxide init bash)"
+  # Git Bash: hand zoxide Windows paths
+  [[ $OSTYPE == msys* ]] && __zoxide_pwd() { \command cygpath -w "$(\builtin pwd -L)"; }
+fi
+has fzf && eval "$(fzf --bash 2>/dev/null)"
+has starship && eval "$(starship init bash)"
+
+[ -f "$HOME/.secrets" ] && . "$HOME/.secrets"
+[ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"
